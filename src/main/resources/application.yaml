@@ -2,13 +2,18 @@ spring:
   application:
     name: spring-modulith-demo
   datasource:
-    url: jdbc:h2:mem:modulith;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    # Dosya tabanlı H2: sunumda H2 Console ile demo_orders ve EVENT_PUBLICATION tablolarını açıkça görebilirsiniz.
+    url: jdbc:h2:file:./data/modulith-demo;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
@@ -18,6 +23,10 @@ spring.modulith:
   events:
     jpa:
       enabled: true
+    # Modulith 2.x: PUBLISHED / PROCESSING / FAILED / COMPLETED vb. yaşam döngüsünü ve (isteğe bağlı)
+    # staleness işaretlemesini çerçeve yönetir; yeniden gönderim için FailedEventPublications vb. API kullanılır.
+    # Tek instance sunumda kaldığı yerden devam için:
+    republish-outstanding-events-on-restart: true
   observability:
     enabled: true
 

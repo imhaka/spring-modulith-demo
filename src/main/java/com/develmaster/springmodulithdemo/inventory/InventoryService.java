@@ -1,6 +1,7 @@
 package com.develmaster.springmodulithdemo.inventory;
 
 import com.develmaster.springmodulithdemo.inventory.api.InventoryApi;
+import com.develmaster.springmodulithdemo.shared.DemoCatalog;
 import jakarta.annotation.PostConstruct;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -15,6 +16,7 @@ public class InventoryService implements InventoryApi {
   void seedDemoData() {
     stock.put("PRODUCT-1", 100);
     stock.put("PRODUCT-2", 50);
+    stock.put(DemoCatalog.OUTBOX_NOTIFICATION_FAIL_SKU, 100);
   }
 
   @Override
