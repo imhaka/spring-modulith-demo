@@ -1,4 +1,4 @@
-package com.develmaster.springmodulithdemo.order.web;
+package com.develmaster.springmodulithdemo.order.controller;
 
 import com.develmaster.springmodulithdemo.order.api.CreateOrderCommand;
 import com.develmaster.springmodulithdemo.order.api.OrderApi;

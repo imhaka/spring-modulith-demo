@@ -1,4 +1,4 @@
-package com.develmaster.springmodulithdemo.order.domain;
+package com.develmaster.springmodulithdemo.order.dto;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

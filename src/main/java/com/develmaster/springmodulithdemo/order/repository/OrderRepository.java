@@ -1,6 +1,6 @@
-package com.develmaster.springmodulithdemo.order.persistence;
+package com.develmaster.springmodulithdemo.order.repository;
 
-import com.develmaster.springmodulithdemo.order.domain.Order;
+import com.develmaster.springmodulithdemo.order.dto.Order;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
