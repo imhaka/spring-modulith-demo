@@ -4,7 +4,7 @@ package com.develmaster.springmodulithdemo.shared;
 public final class DemoCatalog {
 
   /** Bildirim dinleyicisinin kasıtlı hata verdiği SKU — outbox’ta FAILED satırı göstermek için. */
-  public static final String OUTBOX_NOTIFICATION_FAIL_SKU = "XOX";
+  public static final String DAMAGED_PRODUCT = "XOX";
 
   private DemoCatalog() {}
 }

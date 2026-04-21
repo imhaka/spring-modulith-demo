@@ -23,10 +23,31 @@ spring.modulith:
   events:
     jpa:
       enabled: true
-    # Modulith 2.x: PUBLISHED / PROCESSING / FAILED / COMPLETED vb. yaşam döngüsünü ve (isteğe bağlı)
-    # staleness işaretlemesini çerçeve yönetir; yeniden gönderim için FailedEventPublications vb. API kullanılır.
-    # Tek instance sunumda kaldığı yerden devam için:
+    # Modulith 2.x: PUBLISHED / PROCESSING / FAILED / COMPLETED vb. yaşam döngüsünü
+    # çerçeve yönetir; yeniden gönderim için FailedEventPublications vb. API kullanılır.
+    # kaldığı yerden devam için:
     republish-outstanding-events-on-restart: true
+
+    # --- Staleness (asılı kalan yayınlar) ---
+    # Event Publication Registry kayıtları çökme, uzun süren dinleyici veya takılı kalan
+    # durumda PUBLISHED / PROCESSING / RESUBMITTED olarak kalabilir. Staleness Monitor,
+    # aşağıdaki süreleri aşan kayıtları periyodik olarak FAILED yapar; böylece
+    # FailedEventPublications / IncompleteEventPublications ile yeniden gönderim veya
+    # müdahale mümkün olur.
+    # Not: published, processing ve resubmission için tanımlı tüm süreler 0 ise (veya bu üçü
+    # hiç verilmediyse) monitor zamanlanmaz (varsayılan davranış).
+    # Not: Property adı çerçevede checkIntervall olarak geçer; YAML'da check-intervall.
+    staleness:
+      # Hiç işlenmemiş (PUBLISHED) kayıt bu süreden eskiyse FAILED işaretlenir.
+      published: 2h
+      # Dinleyici çalışırken (PROCESSING) JVM öldü veya işlem asılı kaldıysa kayıt bu süreden
+      # sonra FAILED sayılır; çoklu instance ortamında "sahipsiz" işlemleri toparlamak için kullanılır.
+      processing: 30m
+      # Yeniden kuyruğa alınmış (RESUBMITTED) ama yine tamamlanmamış kayıtlar için üst süre.
+      resubmission: 2h
+      # Staleness kontrolünün ne sıklıkla çalışacağı (varsayılan: 1m).
+      check-intervall: 1m
+
   observability:
     enabled: true
 
@@ -41,4 +62,4 @@ management:
 
 logging:
   level:
-    org.springframework.modulith: INFO
+    org.springframework.modulith: DEBUG
